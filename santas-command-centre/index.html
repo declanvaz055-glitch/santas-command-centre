@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09121b">
+  <title>Santa's Command Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="North Pole home">
+        <span class="brand-mark">✦</span>
+        <span><strong>NORTHSTAR</strong><small>POLAR OPERATIONS</small></span>
+      </a>
+      <div class="season-label">CHRISTMAS 2026</div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#tracking"><span>◎</span> Sleigh tracking</a>
+        <a class="nav-link" href="#workshop"><span>⚒</span> Workshop</a>
+        <a class="nav-link" href="#missions"><span>◇</span> Missions</a>
+        <a class="nav-link" href="#music"><span>♫</span> North Pole radio</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="pulse-dot"></span><span>All systems operational</span></div>
+        <div class="profile">
+          <div class="avatar">🎅</div>
+          <div><strong>Santa Claus</strong><small>Chief Gift Officer</small></div>
+          <span class="profile-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">THURSDAY, DECEMBER 4, 2026</div><h1>Good morning, Santa <span>✦</span></h1><p class="subheading">Here's what's happening at the North Pole today.</p></div>
+        <div class="top-actions"><span class="live-pill"><i></i> LIVE OPERATIONS</span><button class="icon-button" id="soundToggle" title="Toggle ambient snow">♫</button></div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="sparkle">✧</span> THE BIG NIGHT IS APPROACHING</div>
+          <div class="countdown" id="countdown"><div><strong>20</strong><small>DAYS</small></div><b>:</b><div><strong>11</strong><small>HRS</small></div><b>:</b><div><strong>42</strong><small>MINS</small></div><b>:</b><div><strong>08</strong><small>SECS</small></div></div>
+          <p>Every second brings us closer to the most magical night of the year.</p>
+          <a class="hero-link" href="#missions">Review Christmas readiness <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="moon"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="sleigh">🛷</div><div class="star star-a">✦</div><div class="star star-b">✧</div><div class="star star-c">✦</div><div class="pine pine-a">♠</div><div class="pine pine-b">♠</div></div>
+        <div class="hero-foot"><span>✦ NORTH POLE HEADQUARTERS</span><span>ARCTIC CIRCLE · 90° N</span></div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Christmas operations statistics">
+        <article class="metric-card"><div class="metric-top"><span>GIFTS PREPARED</span><span class="metric-icon">🎁</span></div><div class="metric-value" id="giftsCount">6,842,910</div><div class="metric-note"><span class="up">↗ 8.4%</span> <span>from yesterday</span></div><div class="progress-track"><div class="progress-fill gold" style="width:72%"></div></div><div class="progress-caption"><span>Production progress</span><strong>72%</strong></div></article>
+        <article class="metric-card"><div class="metric-top"><span>ELVES ON DUTY</span><span class="metric-icon">🧝</span></div><div class="metric-value">1,248</div><div class="metric-note"><span class="up">● 96%</span> <span>workforce active</span></div><div class="progress-track"><div class="progress-fill green" style="width:96%"></div></div><div class="progress-caption"><span>Workshop attendance</span><strong>96%</strong></div></article>
+        <article class="metric-card"><div class="metric-top"><span>REINDEER READY</span><span class="metric-icon">🦌</span></div><div class="metric-value">9 <small>/ 9</small></div><div class="metric-note"><span class="up">● All cleared</span> <span>for take-off</span></div><div class="reindeer-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="progress-caption"><span>Flight readiness</span><strong>100%</strong></div></article>
+        <article class="metric-card"><div class="metric-top"><span>DELIVERY COVERAGE</span><span class="metric-icon">🌍</span></div><div class="metric-value">195 <small>countries</small></div><div class="metric-note"><span class="up">↗ On schedule</span> <span>global route</span></div><div class="progress-track"><div class="progress-fill blue" style="width:88%"></div></div><div class="progress-caption"><span>Route planning</span><strong>88%</strong></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel tracking-panel" id="tracking">
+          <div class="panel-heading"><div><div class="eyebrow">FLIGHT OPERATIONS</div><h2>Global sleigh tracking</h2></div><span class="status-tag"><i></i> SIMULATION</span></div>
+          <div class="map-wrap">
+            <svg class="world-map" viewBox="0 0 760 330" role="img" aria-label="Stylised world map showing Santa's simulated route">
+              <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#49606a" opacity=".55"/></pattern></defs>
+              <path class="land" d="M76 91l30-27 57-8 27 17 42-2 28 25-17 21-36 7-14 25-35 5-13 32-28-4-9-31-25-10-8-26-25-4zm105 113l28 6 20 27-9 42-20 17-15-34-19-20zm170-125l38-18 46 5 21 20 41-4 28 21-14 19-37 1-15 21-40 4-18 23-30-5-12-24-28-9-15-24zm94 105l33-14 39 8 27 31-18 31-39 12-31-23zm119-126l32-14 41 14 21 26-20 18-33-10-30 7-21-19z" />
+              <path class="route-line" d="M145 118 Q250 12 355 92 T565 132 T640 210" />
+              <circle class="map-point" cx="145" cy="118" r="5"/><circle class="map-point" cx="355" cy="92" r="5"/><circle class="map-point" cx="565" cy="132" r="5"/><circle class="map-point" cx="640" cy="210" r="5"/>
+              <g id="sleighMarker" transform="translate(355 92)"><circle r="15" class="marker-halo"/><text y="5" text-anchor="middle" font-size="18">🛷</text></g>
+              <text x="115" y="103" class="map-label">NORTH POLE</text><text x="330" y="72" class="map-label">EUROPE</text><text x="542" y="112" class="map-label">ASIA</text><text x="610" y="235" class="map-label">OCEANIA</text>
+            </svg>
+            <div class="map-caption"><span><i class="legend-dot"></i> Planned delivery route</span><span>Illustrative route · Demo mode</span></div>
+          </div>
+          <div class="tracking-footer"><div class="sleigh-info"><span class="mini-icon">🛷</span><div><strong id="currentLocation">North Pole, Arctic</strong><small>Current simulated location</small></div></div><div class="speed-info"><strong id="speed">0 km/h</strong><small>Flight speed</small></div><button class="primary-button" id="routeButton">▶ &nbsp; Start simulation</button></div>
+        </article>
+
+        <article class="panel readiness-panel" id="missions">
+          <div class="panel-heading"><div><div class="eyebrow">MISSION CONTROL</div><h2>Christmas readiness</h2></div><span class="readiness-score">88<span>%</span></span></div>
+          <p class="muted">Your team is nearly ready for the big night.</p>
+          <div class="readiness-bar"><div></div></div>
+          <div class="task-list">
+            <label class="task done"><input type="checkbox" checked><span class="fake-check">✓</span><span><strong>Reindeer health checks</strong><small>Completed · 9 of 9 cleared</small></span><em>DONE</em></label>
+            <label class="task done"><input type="checkbox" checked><span class="fake-check">✓</span><span><strong>Workshop safety inspection</strong><small>Completed · 12 areas checked</small></span><em>DONE</em></label>
+            <label class="task"><input type="checkbox"><span class="fake-check">✓</span><span><strong>Final gift quality checks</strong><small>In progress · 72% complete</small></span><em class="pending">IN PROGRESS</em></label>
+            <label class="task"><input type="checkbox"><span class="fake-check">✓</span><span><strong>Load the sleigh</strong><small>Waiting · Starts December 23</small></span><em class="waiting">UP NEXT</em></label>
+          </div>
+          <div class="mission-foot"><span>✧</span> Keep the magic moving. One task at a time.</div>
+        </article>
+      </section>
+
+      <section class="panel workshop-panel" id="workshop">
+        <div class="panel-heading"><div><div class="eyebrow">NORTH POLE PRODUCTION</div><h2>Workshop activity</h2></div><a class="text-link" href="#workshop">View workshop <span>↗</span></a></div>
+        <div class="workshop-grid">
+          <div class="workshop-stat"><div class="workshop-emoji">🧸</div><div><strong>2,450</strong><small>Toys assembled today</small></div><span class="workshop-trend">+12%</span></div>
+          <div class="workshop-stat"><div class="workshop-emoji">📦</div><div><strong>1,890</strong><small>Gifts wrapped today</small></div><span class="workshop-trend">+7%</span></div>
+          <div class="workshop-stat"><div class="workshop-emoji">🍪</div><div><strong>840</strong><small>Cookies baked today</small></div><span class="workshop-trend">+18%</span></div>
+          <div class="workshop-stat"><div class="workshop-emoji">✉️</div><div><strong>3,206</strong><small>Letters sorted today</small><span class="workshop-trend">+5%</span></div></div>
+        </div>
+      </section>
+
+      <section class="panel music-panel" id="music">
+        <div class="panel-heading"><div><div class="eyebrow">NORTH POLE RADIO</div><h2>Christmas record player</h2></div><span class="status-tag"><i></i> YOUR MUSIC</span></div>
+        <div class="music-layout">
+          <div class="record-stage">
+            <div class="record" id="record"><div class="record-grooves"></div><div class="record-label"><span>✦</span><small>NORTHSTAR</small><b>HOLIDAY<br>CLASSICS</b><small>33⅓ RPM</small></div></div>
+            <div class="record-shadow"></div>
+            <div class="now-playing"><span class="equalizer"><i></i><i></i><i></i><i></i></span><div><small>NOW PLAYING</small><strong id="nowPlaying">Choose a Christmas classic</strong></div></div>
+          </div>
+          <div class="music-controls">
+            <div class="music-intro">A little festive soundtrack for mission control. Add your own legally obtained audio files to play them here.</div>
+            <audio id="audioPlayer" preload="metadata"></audio>
+            <div class="player-buttons">
+              <button class="player-button" id="prevTrack" aria-label="Previous track">|◀</button>
+              <button class="player-button play-button" id="playPause" aria-label="Play">▶</button>
+              <button class="player-button" id="nextTrack" aria-label="Next track">▶|</button>
+              <div class="volume-control"><span>VOL</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume"></div>
+            </div>
+            <div class="track-progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Track position"><span id="duration">0:00</span></div>
+            <div class="playlist-heading"><span>THE CHRISTMAS COLLECTION</span><label class="add-music">＋ ADD AUDIO FILES<input id="musicFiles" type="file" accept="audio/*" multiple></label></div>
+            <div class="playlist" id="playlist">
+              <div class="track-row featured" data-title="Happy Xmas (War Is Over)"><span class="track-number">01</span><span class="track-art">🕊️</span><span class="track-details"><strong>Happy Xmas (War Is Over)</strong><small>John Lennon · Featured track</small></span><button class="attach-track" type="button">Add file</button></div>
+              <div class="track-row" data-title="All I Want for Christmas Is You"><span class="track-number">02</span><span class="track-art">🎀</span><span class="track-details"><strong>All I Want for Christmas Is You</strong><small>Mariah Carey</small></span><button class="attach-track" type="button">Add file</button></div>
+              <div class="track-row" data-title="Last Christmas"><span class="track-number">03</span><span class="track-art">❄️</span><span class="track-details"><strong>Last Christmas</strong><small>Wham!</small></span><button class="attach-track" type="button">Add file</button></div>
+              <div class="track-row" data-title="It's Beginning to Look a Lot Like Christmas"><span class="track-number">04</span><span class="track-art">🔔</span><span class="track-details"><strong>It's Beginning to Look a Lot Like Christmas</strong><small>Michael Bublé</small></span><button class="attach-track" type="button">Add file</button></div>
+              <div class="track-row" data-title="Rockin' Around the Christmas Tree"><span class="track-number">05</span><span class="track-art">🎄</span><span class="track-details"><strong>Rockin' Around the Christmas Tree</strong><small>Brenda Lee</small></span><button class="attach-track" type="button">Add file</button></div>
+            </div>
+            <input class="single-track-input" id="singleTrackFile" type="file" accept="audio/*">
+          </div>
+        </div>
+        <p class="music-note">Audio files stay on your device. This project does not include or distribute copyrighted recordings.</p>
+      </section>
+
+      <footer><span>© 2026 NORTHSTAR POLAR OPERATIONS</span><span>MADE WITH <b>♥</b> AT THE NORTH POLE</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
